@@ -1,0 +1,90 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  FLUTTER_VERSION: 3.50.1
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+      # Self-hosted resources (no CDN), content-hashed file names (safe long-term caching) and
+      # CSP-compatible output: the server sends a strict Content-Security-Policy.
+      - run: flutter build web --release --no-web-resources-cdn --web-content-hash --csp
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web
+          path: build/web
+          retention-days: 7
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      # Compiles the release bundle to catch Android build breaks. It is signed with the debug key:
+      # the Play upload key never leaves the maintainer's machine (see README "Releasing to Play").
+      - run: flutter build appbundle --release
+
+  deploy-web:
+    needs: [test, android]
+    # Runs once the repo variable DEPLOY_ENABLED=true and the deploy secrets are set.
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy-web
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: web
+          path: web
+      - name: Set up SSH
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+      - name: Upload and install
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          tar -C web -czf web.tar.gz .
+          scp web.tar.gz "deploy@$HOST:/home/deploy/web.tar.gz"
+          ssh "deploy@$HOST" 'sudo /usr/local/bin/healthtracker-install-web'
+      - name: Smoke test
+        env:
+          URL: ${{ secrets.PUBLIC_URL }}
+        run: |
+          curl -fsS --retry 5 --retry-delay 2 "$URL/" | grep -q flutter_bootstrap
+          curl -fsS "$URL/privacy.html" | grep -q "Privacy policy"
+          curl -fsS "$URL/v1/health"

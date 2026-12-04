@@ -1,0 +1,2 @@
+deploy ALL=(root) NOPASSWD: /usr/local/bin/healthtracker-install
+deploy ALL=(root) NOPASSWD: /usr/local/bin/healthtracker-install-web
