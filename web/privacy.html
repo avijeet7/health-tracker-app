@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy policy · Health Tracker</title>
+  <meta name="description" content="How Health Tracker collects, uses and deletes your data.">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <style>
+    :root { --bg:#f7f6fb; --fg:#1c1b22; --muted:#5d5a6b; --card:#fff; --line:#e4e1ee; --accent:#6e56cf; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#131218; --fg:#ece9f5; --muted:#a8a4b8; --card:#1c1b23; --line:#2d2b38; --accent:#a594ff; }
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+    main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+    header { display:flex; align-items:center; gap:12px; margin-bottom: 28px; }
+    header img { width:44px; height:44px; border-radius:12px; }
+    header a { color:inherit; text-decoration:none; font-weight:700; font-size:20px; }
+    h1 { font-size: 30px; line-height:1.2; margin: 0 0 6px; }
+    h2 { font-size: 19px; margin: 32px 0 8px; }
+    p, li { color: var(--fg); }
+    .muted { color: var(--muted); }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:4px 20px; margin-top: 18px; }
+    table { width:100%; border-collapse: collapse; font-size: 15px; }
+    th, td { text-align:left; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+    tr:last-child td { border-bottom: 0; }
+    th { color: var(--muted); font-weight:600; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+<main>
+  <header><img src="/icons/Icon-192.png" alt=""><a href="/">Health Tracker</a></header>
+  <h1>Privacy policy</h1>
+  <p class="muted">Last updated 5 December 2026</p>
+
+  <p>Health Tracker shows the health data recorded by your Wear OS watch on your phone and in your browser.
+     This policy explains what we collect, why, where it is kept and how to delete it. In short: your data
+     is used only to show it back to you. It is never sold, shared with advertisers or used to train anything.</p>
+
+  <h2>What we collect</h2>
+  <div class="card">
+    <table>
+      <tr><th>Data</th><th>Why</th></tr>
+      <tr><td><b>Account</b>: username, email address, password (stored only as a bcrypt hash)</td>
+          <td>To sign you in and to send password-reset links.</td></tr>
+      <tr><td><b>Health and fitness data</b> from your paired watch: heart rate, steps, distance, active calories,
+              floors, elevation gain, and activity state (for example asleep or active), with timestamps</td>
+          <td>To show your dashboard, charts and sleep summary. This is the app's core function.</td></tr>
+      <tr><td><b>Watch details</b>: a device identifier, the watch's model name, when it was paired and last synced</td>
+          <td>So you can see and remove paired watches, and so each watch has its own revocable access key.</td></tr>
+      <tr><td><b>Technical logs</b>: IP address, time and type of request</td>
+          <td>Security (rate-limiting sign-in attempts) and fixing problems. Logs are kept for a short time and
+              rotated automatically.</td></tr>
+    </table>
+  </div>
+  <p>We don't use analytics, advertising SDKs or tracking cookies. The website sets a single session cookie that
+     keeps you signed in; the Android app stores its sign-in token in the Android Keystore.</p>
+
+  <h2>Where your data is stored</h2>
+  <p>On a server we operate at DigitalOcean (a cloud hosting provider), protected by HTTPS in transit. Passwords
+     and access tokens are stored only as one-way hashes. The server keeps rolling backups for 14 days. We don't
+     share your data with anyone else, except where the law requires it.</p>
+
+  <h2>Who can see it</h2>
+  <p>Only you, after signing in. Each watch can upload data only to the account it was paired with, and you can
+     remove a watch at any time from <b>Devices</b>, which immediately stops it from uploading.</p>
+
+  <h2>How long we keep it, and deleting it</h2>
+  <p>We keep your data for as long as you have an account. You can delete your account at any time in the app or
+     on the website: <b>Account → Delete account</b>. This permanently erases your account, your paired watches
+     and all of your health data straight away; copies in backups disappear within 14 days as backups expire.
+     If you can't sign in, ask us to delete it using the contact link below.</p>
+
+  <h2>Children</h2>
+  <p>Health Tracker is not directed at children under 13, and we don't knowingly collect their data.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, we'll update this page and the date at the top. Significant changes will also be
+     shown in the app.</p>
+
+  <h2>Contact</h2>
+  <p>Questions or deletion requests: <a href="https://github.com/avijeet7/health-tracker-app/issues">open an issue on GitHub</a>.</p>
+</main>
+</body>
+</html>
