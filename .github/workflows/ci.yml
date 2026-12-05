@@ -69,11 +69,18 @@ jobs:
         env:
           SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
           KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          HOST: ${{ secrets.DEPLOY_HOST }}
         run: |
           install -d -m 700 ~/.ssh
-          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          # Secrets set from Windows (PowerShell pipes) can carry CRLF line endings, which OpenSSH
+          # rejects; strip them, and drop ssh-keyscan's "#" comment lines.
+          printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
-          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          printf '%s\n' "$KNOWN_HOSTS" | tr -d '\r' | grep -v '^#' | grep . > ~/.ssh/known_hosts
+          # Fail early with a clear message (fingerprints are public) if the host key isn't usable.
+          ssh-keygen -l -f ~/.ssh/known_hosts
+          ssh-keygen -F "$HOST" -f ~/.ssh/known_hosts > /dev/null ||
+            { echo "::error::DEPLOY_KNOWN_HOSTS has no entry for DEPLOY_HOST"; exit 1; }
       - name: Upload and install
         env:
           HOST: ${{ secrets.DEPLOY_HOST }}
