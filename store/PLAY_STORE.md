@@ -54,11 +54,15 @@ share one listing.
 ## App content answers
 - **Privacy policy**: URL above.
 - **Ads**: No ads.
-- **App access**: Login required. Give reviewers a test account (create one on the live site and paste
-  its username and password into the "App access" instructions; it can be empty of data, but a paired
-  watch with data makes review smoother).
-- **Content rating**: questionnaire, category "Utility / productivity / other"; no violence, no user
-  interaction between users, no gambling. Expected rating: Everyone / PEGI 3.
+- **Sign in details** (formerly "App access"): Yes, parts are restricted (login, and pairing on another
+  device). Reviewer account `playreview` on production has 30 days of made-up sample data and a "Demo
+  watch"; its credentials are in `G:\Projects\health-tracker\.secrets\play-reviewer.txt` (never in the
+  repo). The seeded data ends on the day it was created, so top it up before each review. Instructions
+  text: log in on the phone app or the website; to test the watch, open it for a 6-digit code and enter it
+  under Devices, Pair a watch.
+- **Content rating**: questionnaire, category "All other app types"; no violence, sexual content,
+  language, controlled substances or gambling; no user-to-user interaction, no location sharing, no
+  digital purchases. Expected rating: Everyone / PEGI 3.
 - **Target audience**: 18+ (simplest; avoids the Families policy).
 - **News app**: No. **COVID-19 contact tracing**: No. **Government app**: No.
 - **Financial features**: None.
@@ -67,13 +71,15 @@ share one listing.
 - **Health Connect**: not used (v1).
 
 ### Data safety
-Data is sent over HTTPS (encrypted in transit). Users can request deletion: **Account, Delete account**
-in the app removes the account and all its data immediately. Nothing is shared with third parties, and
-nothing is collected for ads or analytics.
+Data is sent over HTTPS (encrypted in transit). Account creation: username and password. Users can
+request deletion: **Account, Delete account** in the app or on the website removes the account and all
+its data immediately; delete-account URL for the form: https://209-38-126-154.sslip.io/privacy.html
+(explains the steps, and the email contact for people who can't sign in). Nothing is shared with third
+parties, nothing is processed only ephemerally, and nothing is collected for ads or analytics.
 
 | Data type (Play category) | Collected | Shared | Optional? | Purpose |
 |---|---|---|---|---|
-| Personal info: Email address | Yes | No | Optional (only for password reset) | Account management |
+| Personal info: Email address | Yes | No | Required (signup asks for it; used for password reset) | Account management |
 | Personal info: User IDs (username) | Yes | No | Required | Account management |
 | Health and fitness: Health info (heart rate, sleep) | Yes | No | Required | App functionality |
 | Health and fitness: Fitness info (steps, distance, calories, floors) | Yes | No | Required | App functionality |
