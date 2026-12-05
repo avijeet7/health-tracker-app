@@ -39,10 +39,9 @@ share one listing.
 
 **Category**: Health & Fitness. **Tags**: health tracking, heart rate, sleep tracking, steps.
 
-**Contact email**: required by Play, use your own address. **Website**: https://209-38-126-154.sslip.io
+**Contact email**: breakthetech7@gmail.com. **Website**: https://209-38-126-154.sslip.io
 
 **Privacy policy URL**: https://209-38-126-154.sslip.io/privacy.html
-(Before publishing, replace the "GitHub issues" contact in `web/privacy.html` with an email address.)
 
 ### Graphics
 | Asset | Size | Source |
